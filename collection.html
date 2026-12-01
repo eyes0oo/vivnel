@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivnel - Коллекция</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="vis_1.0.css">
+    <link rel="icon" href="icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+        .page-header {
+            background: #193D3D;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid #C197C5;
+        }
+        .page-header h1 {
+            color: #C197C5;
+            font-size: 42px;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .page-header .subtitle {
+            color: #FFFBDB;
+            font-size: 18px;
+            margin: 10px 0 0 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .collections-wrap {
+            background: #636D48;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .collection-card {
+            background: #2C5E48;
+            border: 3px solid #C197C5;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        .collection-card:hover {
+            box-shadow: 0 0 20px rgba(193, 151, 197, 0.5);
+        }
+
+        .collection-header {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #193D3D;
+            border-bottom: 2px solid #878F4B;
+            align-items: center;
+        }
+        .collection-cover {
+            width: 180px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #C197C5;
+            flex-shrink: 0;
+        }
+        .collection-info h2 {
+            color: #C197C5;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            margin: 0 0 10px 0;
+        }
+        .collection-info .meta {
+            margin-bottom: 15px;
+        }
+        .badge-lilac {
+            background: #C197C5;
+            color: #193D3D;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-right: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .badge-palm {
+            background: #878F4B;
+            color: #FFFBDB;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-right: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .collection-info p {
+            color: #FFFBDB;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .parts-section {
+            padding: 20px;
+        }
+        .parts-title {
+            color: #FFFBDB;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            margin: 0 0 15px 0;
+            border-bottom: 2px solid #878F4B;
+            padding-bottom: 8px;
+        }
+        .parts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .part-card {
+            width: 200px;
+            background: #193D3D;
+            border: 2px solid #878F4B;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .part-card:hover {
+            border-color: #C197C5;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(193, 151, 197, 0.4);
+        }
+        .part-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+        .part-card .part-info {
+            padding: 10px;
+            text-align: center;
+        }
+        .part-card .part-title {
+            color: #FFFBDB;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            margin: 0 0 5px 0;
+        }
+        .part-card .part-year {
+            color: #C197C5;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            margin: 0;
+        }
+        .part-card .part-type {
+            display: inline-block;
+            background: #878F4B;
+            color: #FFFBDB;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .collection-footer {
+            padding: 15px;
+            text-align: center;
+            background: #193D3D;
+            border-top: 2px solid #878F4B;
+        }
+        .btn-open {
+            background: #C197C5;
+            color: #193D3D;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-open:hover {
+            background: #FFFBDB;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .collection-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .part-card {
+                width: 150px;
+            }
+            .part-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body style="background-image: url('main_img/bg.png'); 
+    background-repeat: no-repeat;            
+    background-size: cover; 
+    background-position: center center; ">
+ 
+
+    <nav class="navbar navbar-expand-lg" style="background-color: #AFFF3E;">
+  <div class="container-fluid">
+    <img src="main_img/logo.png" style="width: 55px; height: 55px ; margin-right: 0px; ">
+    <a class="navbar-brand" href="visnel_1.0.html">Vivnel</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Переключатель навигации">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <form class="d-flex" role="search" onsubmit="return false;">
+    <input class="form-control me-2 site-search-input" type="search" placeholder="Поиск" aria-label="Поиск">
+    <button class="btn btn-outline-success site-search-btn" type="button">Поиск</button>
+</form>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <a class="nav-link " aria-current="page" href="visnel_1.0.html">Главная</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="catalog.html">Каталог</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="collection.html">Коллекция</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="news.html">Новости</a>
+        </li>
+        
+        
+        
+        </li>
+      </ul>
+      <div class="d-flex gap-2">
+                <a href="login.html" class="btn btn-login">Вход</a>
+                <a href="register.html" class="btn btn-register">Регистрация</a>
+            </div>
+    </div>
+  </div>
+</nav>
+</div>
+
+<div id="container">
+
+<div class="page-header">
+    <h1>Коллекции франшиз</h1>
+    <p class="subtitle">Собрания визуальных новелл из одной вселенной</p>
+</div>
+
+<div class="collections-wrap">
+    <div class="container">
+<!-- ===== Danganronpa ===== -->
+<div class="collection-card">
+    <div class="collection-header">
+        <img src="img/DANGAN.jpg" alt="Danganronpa" class="collection-cover">
+        <div class="collection-info">
+            <h2>Danganronpa Series</h2>
+            <div class="meta">
+                <span class="badge-lilac">3 основные части</span>
+                <span class="badge-palm">Завершена</span>
+            </div>
+            <p>Серия детективных новелл от Spike Chunsoft, где студенты участвуют в смертельной игре «убийственная школьная жизнь».</p>
+        </div>
+    </div>
+    <div class="parts-section">
+        <h3 class="parts-title">Части коллекции:</h3>
+        <div class="parts-grid">
+            <a href="cartchka noveli.html?id=danganronpa1" class="part-card">
+                <img src="img/danga.jpg" alt="DR1">
+                <div class="part-info">
+                    <p class="part-title">Danganronpa: Trigger Happy Havoc</p>
+                    <p class="part-year">2010</p>
+                    <span class="part-type">Оригинал</span>
+                </div>
+            </a>
+            <a href="cartchka noveli.html?id=danganronpa2" class="part-card">
+                <img src="img/danga2.jpg" alt="DR2">
+                <div class="part-info">
+                    <p class="part-title">Danganronpa 2: Goodbye Despair</p>
+                    <p class="part-year">2012</p>
+                    <span class="part-type">Сиквел</span>
+                </div>
+            </a>
+            <a href="cartchka noveli.html?id=danganronpa3" class="part-card">
+                <img src="img/danga3.jpg" alt="DRV3">
+                <div class="part-info">
+                    <p class="part-title">Danganronpa V3: Killing Harmony</p>
+                    <p class="part-year">2017</p>
+                    <span class="part-type">Сиквел</span>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="collection-footer">
+        
+    </div>
+</div>
+        <div class="collection-card">
+            <div class="collection-header">
+                <img src="img/ace.jpg" alt="Ace Attorney" class="collection-cover">
+                <div class="collection-info">
+                    <h2>Ace Attorney: Trilogy</h2>
+                    <div class="meta">
+                        <span class="badge-lilac">3 части</span>
+                        <span class="badge-palm">Завершена</span>
+                    </div>
+                    <p>Трилогия детективных новелл о адвокате Фениксе Райте. От Capcom.</p>
+                </div>
+            </div>
+            <div class="parts-section">
+                <h3 class="parts-title">Части коллекции:</h3>
+                <div class="parts-grid">
+                    <a href="cartchka noveli.html?id=ace" class="part-card">
+                        <img src="img/acee.jpg" alt="Ace Attorney 1">
+                        <div class="part-info">
+                            <p class="part-title">Phoenix Wright: Ace Attorney</p>
+                            <p class="part-year">2001</p>
+                            <span class="part-type">Оригинал</span>
+                        </div>
+                    </a>
+                    <a href="cartchka noveli.html?id=acejus" class="part-card">
+                        <img src="img/acejustice.jpg" alt="Ace Attorney ">
+                        <div class="part-info">
+                            <p class="part-title">Phoenix Wright: Ace Attorney – Justice for All </p>
+                            <p class="part-year">2002</p>
+                            <span class="part-type">Сиквел</span>
+                        </div>
+                    </a>
+                    <a href="cartchka noveli.html?id=acetrial" class="part-card">
+                        <img src="img/acetrial.jpg" alt="Ace Attorney 3">
+                        <div class="part-info">
+                            <p class="part-title">Phoenix Wright: Ace Attorney – Trials and Tribulations</p>
+                            <p class="part-year">2004</p>
+                            <span class="part-type">Сиквел</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+             <div class="collection-footer">
+        
+    </div>
+</div>
+        <!-- ===== Doki Doki Literature Club ===== -->
+        <div class="collection-card">
+            <div class="collection-header">
+                <img src="img/dokidoki.jpg" alt="DDLC" class="collection-cover">
+                <div class="collection-info">
+                    <h2>Doki Doki Literature Club!</h2>
+                    <div class="meta">
+                        <span class="badge-lilac">2 части</span>
+                        <span class="badge-palm">Завершена</span>
+                    </div>
+                    <p>Психологический хоррор, замаскированный под школьную романтику. От Team Salvato.</p>
+                </div>
+            </div>
+            <div class="parts-section">
+                <h3 class="parts-title">Части коллекции:</h3>
+                <div class="parts-grid">
+                    <a href="cartchka noveli.html?id=ddlc" class="part-card">
+                        <img src="img/ddddddd.jpg" alt="DDLC">
+                        <div class="part-info">
+                            <p class="part-title">Doki Doki Literature Club!</p>
+                            <p class="part-year">2017</p>
+                            <span class="part-type">Оригинал</span>
+                        </div>
+                    </a>
+                    <a href="cartchka noveli.html?id=ddlcplus" class="part-card">
+                        <img src="img/dddddddplus.jpg" alt="DDLC Plus">
+                        <div class="part-info">
+                            <p class="part-title">DDLC Plus!</p>
+                            <p class="part-year">2021</p>
+                            <span class="part-type">Дополнение</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="collection-footer">
+            </div>
+        </div>
+        <div class="collection-card">
+            <div class="collection-header">
+                <img src="img/higu.png" alt="Higurashi" class="collection-cover">
+                <div class="collection-info">
+                    <h2>Higurashi When They Cry</h2>
+                    <div class="meta">
+                        <span class="badge-lilac">8 части</span>
+                        <span class="badge-palm">Завершена</span>
+                    </div>
+                    <p>Серия хоррор-новелл от 07th Expansion о загадочной деревне Хинамидзава.</p>
+                </div>
+            </div>
+            <div class="parts-section">
+                <h3 class="parts-title">Части коллекции:</h3>
+                <div class="parts-grid">
+                    <a href="cartchka noveli.html?id=higurashi" class="part-card">
+                        <img src="img/higu1.jpg" alt="Question Arcs">
+                        <div class="part-info">
+                            <p class="part-title">Higurashi When They Cry Hou - Ch.1 Onikakush</p>
+                            <p class="part-year">2015</p>
+                            <span class="part-type">1 Часть</span>
+                        </div>
+                    </a>
+                    <a href="cartchka noveli.html?id=higu2" class="part-card">
+                        <img src="img/higu2.jpg" alt="Answer Arcs">
+                        <div class="part-info">
+                            <p class="part-title">Higurashi When They Cry Hou - Ch.2 Watanagashi</p>
+                            <p class="part-year">2015</p>
+                            <span class="part-type">2 Часть</span>
+                        </div>
+                    </a>
+                    <a href="cartchka noveli.html?id=higu3" class="part-card">
+                        <img src="img/higu3.jpg" alt="Higurashi Gou">
+                        <div class="part-info">
+                            <p class="part-title">Higurashi When They Cry Hou - Ch.3 Tatarigoroshi</p>
+                            <p class="part-year">2016</p>
+                            <span class="part-type">3 Часть</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="collection-footer">
+               
+            </div>
+        </div>
+
+<footer class="footer mt-5 py-3" >
+        <div class="container">
+           
+                 <div class="footer-content">
+                  <div class="footer-left">
+                    <a href="oproekte.html">О проекте</a>
+                        <span class="separator">|</span>
+                    <a href="contacts.html">Контакты</a>
+                 </div>
+                  <div class="footer-right">
+                     Vivnel © 2026
+                   </div>
+                    </div>
+                </div>
+ </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
